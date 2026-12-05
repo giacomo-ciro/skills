@@ -14,3 +14,17 @@ Personal collection of agent skills under `skills/<name>/SKILL.md`, installed gl
 - Simple, minimal, concise, and dense in content.
 - Direct, imperative instructions and concrete facts—no filler, no empty sentences, no generic best practices.
 - Include concrete examples only when they calibrate taste or remove ambiguity.
+
+## After Pushing
+
+Whenever a skill is added or edited and pushed, refresh the globally installed skills immediately so changes are available right away:
+
+```sh
+npx skills update -g -y --discover --source giacomo-ciro/skills
+```
+
+This updates existing skills from this repo and installs newly added ones. If a new skill is still missing (e.g., skipped by `--discover` or on a machine where this repo is not yet tracked), install it directly:
+
+```sh
+npx skills add giacomo-ciro/skills -g -s <skill-name> -y
+```
