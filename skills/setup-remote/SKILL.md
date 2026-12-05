@@ -82,7 +82,7 @@ Run before cloning private `giacomo-ciro/dotfiles`.
 - **`gh` auth & GitHub SSH**:
   - Skip if `gh auth status` succeeds and `ssh -n -o BatchMode=yes -T git@github.com` authenticates.
   - Otherwise authenticate `gh` via non-PTY browser device flow (`printf "n\n\n" | BROWSER=true gh auth login --hostname github.com --git-protocol https --scopes admin:public_key --web` — avoids `--skip-ssh-key` incompatibility on older Ubuntu `gh`), surface `https://github.com/login/device` and the one-time code to the user, and wait for approval.
-  - After login, run `gh config set -h github.com git_protocol ssh`, and if `ssh -n -o BatchMode=yes -T git@github.com` still fails, register `~/.ssh/id_ed25519.pub` via `gh ssh-key add ~/.ssh/id_ed25519.pub --title "$(hostname)"` (skip if already in `gh ssh-key list`). Always pass `-n` to `ssh -T` inside piped/heredoc scripts so it does not consume stdin.
+  - After login, run `gh config set -h github.com git_protocol ssh`, and if `ssh -n -o BatchMode=yes -T git@github.com` still fails, register `~/.ssh/id_ed25519.pub` via `gh ssh-key add ~/.ssh/id_ed25519.pub --title "$USER@$(hostname)"` (always `user@host`; skip if already in `gh ssh-key list`). Always pass `-n` to `ssh -T` inside piped/heredoc scripts so it does not consume stdin.
 
 ## Dotfiles & Skills
 
