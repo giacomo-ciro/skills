@@ -20,8 +20,8 @@ Probe each target Linux host across every required item and upsert only what is 
 Run one read-only SSH probe per host (in parallel) to inventory every required item before making changes:
 
 - OS/arch and passwordless sudo (`sudo -n true`)
-- Binaries: `git`, `curl`, `zsh`, `tmux`, `gh`, `btop`, `htop`, `rg`, `tree`, `uv`, `node`, `npx`, `claude`, `codex`, `agy`
-- Shell: `~/.oh-my-zsh`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `powerlevel10k`, `~/.zshrc` directives, login shell (`getent passwd "$USER"`) / `.bashrc` fallback guard
+- Binaries: `git`, `curl`, `zsh`, `tmux`, `gh`, `btop`, `htop`, `rg`, `tree`, `fastfetch`, `uv`, `node`, `npx`, `claude`, `codex`, `agy`
+- Shell: `~/.oh-my-zsh`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `powerlevel10k`, `~/.zshrc` directives, `~/.zprofile` SSH login `fastfetch` guard, login shell (`getent passwd "$USER"`) / `.bashrc` fallback guard
 - Workspace & GitHub: `~/repos`, `git config` identity, `~/.ssh/id_ed25519`, `gh auth status`, `ssh -o BatchMode=yes -T git@github.com`
 - Dotfiles & skills: `~/repos/dotfiles`, each target symlink, `npx skills list -g`
 
@@ -46,6 +46,7 @@ Required: `git`, `curl`, `zsh`, `tmux`, `gh`, `btop`, `htop`, `ripgrep`, `tree` 
 
 Install only what is missing (no sudo required; never log into the coding agents):
 
+- `fastfetch`: install latest official Linux polyfilled release tarball (`fastfetch-linux-<amd64|aarch64>-polyfilled.tar.gz` from `fastfetch-cli/fastfetch` releases) into `~/.local/bin/fastfetch` (works across Ubuntu 24.04/26.04 without sudo)
 - `uv`: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - `node`/`npm`/`npx`: install `nvm` (`https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh`) and `nvm install --lts`
 - If `npm prefix -g` is not writable (e.g., system Node under `/usr`), run `npm config set prefix "$HOME/.local"` before global `npm install -g`.
@@ -66,6 +67,13 @@ Install only what is missing (no sudo required; never log into the coding agents
   - `plugins=(git zsh-syntax-highlighting zsh-autosuggestions)`
   - `[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh`
   - `export PATH="$HOME/.local/bin:$PATH"` and `nvm` initialization
+- **`~/.zprofile`**: upsert `$HOME/.local/bin` on `PATH` and an SSH login welcome guard so `fastfetch` runs once per interactive SSH login (after the default MOTD, before Powerlevel10k instant prompt, and never inside `tmux` or non-interactive SSH):
+  ```zsh
+  [[ ":$PATH:" == *":$HOME/.local/bin:"* ]] || export PATH="$HOME/.local/bin:$PATH"
+  if [[ -o interactive && -n "$SSH_CONNECTION" && -z "$TMUX" ]] && command -v fastfetch >/dev/null 2>&1; then
+    fastfetch
+  fi
+  ```
 - **Default shell**: if login shell is not `zsh`, try `chsh -s "$(command -v zsh)"` (only when non-interactive); if blocked or passworded, upsert an interactive-only guard in `~/.bashrc`:
   `if [[ $- == *i* ]] && [ -z "$ZSH_VERSION" ] && command -v zsh >/dev/null 2>&1; then exec zsh -l; fi`
 
@@ -90,6 +98,7 @@ Run before cloning private `giacomo-ciro/dotfiles`.
 - **Symlinks**: link remote-relevant files non-interactively (skip macOS-only `.config/ghostty/*` and `.ssh/config`):
   - `~/.tmux.conf` → `~/repos/dotfiles/.tmux.conf`
   - `~/.p10k.zsh` → `~/repos/dotfiles/.p10k.zsh`
+  - `~/.config/fastfetch/config.jsonc` → `~/repos/dotfiles/.config/fastfetch/config.jsonc` (loaded automatically as the default config whenever `fastfetch` is run)
   - `~/.oh-my-zsh/custom/aliases.zsh` → `~/repos/dotfiles/.oh-my-zsh/custom/aliases.zsh`
   - `~/.oh-my-zsh/custom/functions.zsh` → `~/repos/dotfiles/.oh-my-zsh/custom/functions.zsh`
   - `~/.agents/AGENTS.md` → `~/repos/dotfiles/.agents/AGENTS.md`
