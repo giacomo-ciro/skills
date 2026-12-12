@@ -83,4 +83,6 @@ When the user says the plan is sufficient, perform one final review against the 
 
 During planning, modify only the plan file; investigation of all other artifacts is read-only. Do not implement or change code, configuration, tests, documentation, or generated artifacts until the user explicitly authorizes implementation with language such as “proceed,” “approved,” or “implement.” Do not infer authorization from silence, praise, or a statement that the plan is merely sufficient.
 
-Once implementation is complete and verified, delete the plan file.
+## Clean Up
+
+Once implementation is complete and verified, delete the plan file so stale plans do not accumulate. Then check the project root for other untracked `PLAN_*.md` files (`git status --porcelain --untracked-files=all`); if any exist, list them and ask the user whether to delete them, noting that some may belong to parallel planning runs still in progress. Never propose deleting plan files that are tracked by git.
