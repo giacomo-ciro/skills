@@ -47,7 +47,13 @@ Mark the plan as `Draft` while questions remain and `Ready` only after the final
 
 ## Refine Together
 
-Ask exactly one question at a time and wait for the answer. Use the available interactive question mechanism when one exists; otherwise ask directly in the conversation. Give only the context needed to decide, and present a recommendation when it helps. Never end a turn with a questionnaire or a backlog of questions.
+Ask questions with the interactive question tool when one exists; otherwise ask in the conversation.
+
+- Batch every question that does not depend on another answer into one call, one tab per question, up to the tool's per-call limit.
+- Give each question its options and a recommendation when it helps.
+- Give only the context needed to decide.
+- Ask a question that depends on an earlier answer only after that answer arrives.
+- Wait for the answers before continuing.
 
 Work in two passes:
 
@@ -73,7 +79,7 @@ Resolve discoverable facts from available evidence instead of asking the user. W
 
 ## Finish
 
-When the user says the plan is sufficient, perform one final review against the available evidence. If a material concern, contradiction, unresolved decision, or logical gap remains, raise it one question at a time and continue updating the plan. If none remain, mark the plan `Ready` and report that it is ready for implementation.
+When the user says the plan is sufficient, perform one final review against the available evidence. If a material concern, contradiction, unresolved decision, or logical gap remains, raise it as a question under **Refine Together** and continue updating the plan. If none remain, mark the plan `Ready` and report that it is ready for implementation.
 
 During planning, modify only the plan file; investigation of all other artifacts is read-only. Do not implement or change code, configuration, tests, documentation, or generated artifacts until the user explicitly authorizes implementation with language such as “proceed,” “approved,” or “implement.” Do not infer authorization from silence, praise, or a statement that the plan is merely sufficient.
 

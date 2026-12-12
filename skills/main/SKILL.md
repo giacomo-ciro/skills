@@ -39,7 +39,7 @@ Use the host's structured question tool, such as `AskUserQuestion` or `request_u
 - Destructive, irreversible, or security-sensitive approval.
 - A material conflict or failure that workers cannot resolve.
 
-Ask exactly one question at a time. Put the recommended option first. Never leave required input or an unanswered question in ordinary text.
+Batch every question that does not depend on another answer into one structured-question call, one tab per question, up to the tool's per-call limit. Put the recommended option first in each. Ask a dependent question only after its answer arrives. Never leave required input or an unanswered question in ordinary text.
 
 ## Communicate
 
