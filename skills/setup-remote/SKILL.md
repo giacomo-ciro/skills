@@ -27,6 +27,7 @@ When the target is the local Mac (`uname -s` is `Darwin`), run every stage local
 - **uv**: install with `UV_NO_MODIFY_PATH=1`, then `uv python install --default` so `python`/`python3` in `~/.local/bin` shadow the stub; if it warns about `install_name_tool`, rerun with `--reinstall` once CLT is present.
 - **Shell files**: drop the duplicate `PATH` line the `agy` installer appends to `~/.zshrc`; add `typeset -U path PATH` before the `PATH` export in `~/.zshrc`; start `~/.zprofile` with `[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"`.
 - **Symlinks**: also link `~/.config/ghostty/config.ghostty` and `~/.ssh/config` (`chmod 700 ~/.ssh`).
+- **Apps** (only these; the user installs others manually): if `/Applications/Caffeine.app` is missing, download the `.zip` from the website's download button (`https://www.caffeine-app.net/download/tahoe/`), extract it (`ditto -x -k`), and move `Caffeine.app` to `/Applications`.
 
 ## Preflight Probe
 
