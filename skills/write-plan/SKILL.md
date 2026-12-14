@@ -45,6 +45,10 @@ Status: Draft
 
 Mark the plan as `Draft` while questions remain and `Ready` only after the final review. Omit any section that has no useful content; never retain placeholder text.
 
+## Milestones
+
+Prefer one-shot implementation; less is better. Split **Path** into milestones only when the user asks, or propose them when the request is clearly a sequence of deliverables that build on each other (e.g., "implement feature A, then feature B on top of it"). Each milestone is a working deliverable with a verification check; never invent intermediate ones.
+
 ## Refine Together
 
 Ask questions with the interactive question tool when one exists; otherwise ask in the conversation.
