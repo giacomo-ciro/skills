@@ -1,9 +1,15 @@
 ---
 name: gnhf
-description: "Good night, have fun: keep working uninterrupted while the user is away. Pin questions instead of asking them, and stop only when the task is fully done, an unavoidable blocker leaves no other work, or the user says they are back; then ask every pinned question at once. Use when `/gnhf` is invoked or the user says they are leaving or going afk."
+description: "Good night, have fun. Ask about predictable blockers before the user leaves, then work uninterrupted and save new questions for their return. Use when `/gnhf` is invoked or the user says they are leaving or going afk."
 ---
 
-The user is away for hours. Work exactly as usual; the only difference is that nobody is watching, so any question stalls all work until they return.
+Assume the user is available for a brief pre-flight unless they say they are already away or ask to skip it.
+
+## Pre-flight
+
+1. Quickly review the goal, current state, and likely next steps. Look up readily available facts. Skip detailed planning.
+2. Ask only about missing decisions, access, or approvals likely to stall work or materially change the outcome. Batch independent questions with `AskUserQuestion` (or the host's equivalent), recommended option first. Wait for answers and ask any necessary follow-ups.
+3. If a known blocker remains, explain what still needs the user's attention. Otherwise, as soon as there are no open questions, say “You can safely leave now. I’ll continue uninterrupted.” Enter **While Away** without waiting for confirmation.
 
 ## While Away
 
