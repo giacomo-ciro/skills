@@ -15,6 +15,13 @@ Personal collection of agent skills under `skills/<name>/SKILL.md`, installed gl
 - Direct, imperative instructions and concrete facts—no filler, no empty sentences, no generic best practices.
 - Include concrete examples only when they calibrate taste or remove ambiguity.
 
+## Archiving a Skill
+
+1. Move the entire `skills/<name>/` directory to `archived/<name>/` at the repository root. Rename its `SKILL.md` to `SKILL.md.archived` so full-depth installs and `update --discover` cannot reinstall it.
+2. Run `npx skills add . --list` and repeat with `--full-depth`. Check that all active skills appear and archived skills are absent.
+3. Commit and push only when requested. After pushing, refresh locally as described below.
+4. Always remove the archived skill locally and on every additional machine the user names. Run `npx skills remove -g <name> -y` on each machine and verify with `npx skills list -g`.
+
 ## After Pushing
 
 Whenever a skill is added or edited and pushed, refresh the globally installed skills immediately so changes are available right away:
