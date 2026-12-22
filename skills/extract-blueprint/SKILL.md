@@ -1,6 +1,6 @@
 ---
 name: extract-blueprint
-description: Reverse-engineer an existing feature from a codebase and write a standalone implementation blueprint covering its architecture, data flow, dependencies, configuration, and constraints. Use when a user wants to understand or reproduce implemented behavior; do not use to plan a feature that does not yet exist.
+description: Reverse-engineer an existing feature into a standalone blueprint for reproducing or porting it, covering architecture, data flow, dependencies, configuration, and constraints. Use write-report for a walkthrough of how the existing implementation works.
 ---
 
 # Extract Blueprint
