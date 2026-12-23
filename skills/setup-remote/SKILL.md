@@ -17,16 +17,16 @@ Probe each target Linux host (or the local Mac) across every required item and u
 
 ## macOS Local Machine
 
-When the target is the local Mac (`uname -s` is `Darwin`), run every stage locally instead of over SSH, skip the SSH steps above, and apply these deltas:
+When the target is the local Mac (`uname -s` is `Darwin`), run every stage locally instead of over SSH and skip the SSH steps above. The setup is identical to Linux except for these macOS-specific differences:
 
 - **Probe** also `xcode-select -p` and `/opt/homebrew/bin/brew`.
 - **Command Line Tools**: on a fresh Mac `/usr/bin/git` and `/usr/bin/python3` are stubs that pop the CLT install dialog when run; check `xcode-select -p` before calling them, and parse JSON with `node`, not `python3`.
 - **Homebrew** needs the sudo password: give the user `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` to run in Terminal.app (it also installs CLT; skip its "Next steps"), then wait in the background for `/opt/homebrew/bin/brew`. Meanwhile do everything that needs neither (`uv`, `nvm`/Node, `codex`, `agy`, skills).
 - **OS packages**: `brew install tmux gh btop htop ripgrep tree fastfetch`; `git` comes from CLT, `curl`/`zsh` are built in. The login shell is already `zsh`: skip `chsh` and the `.bashrc` guard.
-- **nvm**: `install.sh` exits without CLT; instead fetch `nvm.sh`, `nvm-exec`, and `bash_completion` from `https://raw.githubusercontent.com/nvm-sh/nvm/<latest-tag>/` into `~/.nvm` (what `METHOD=script` does).
-- **uv**: install with `UV_NO_MODIFY_PATH=1`, then `uv python install --default` so `python`/`python3` in `~/.local/bin` shadow the stub; if it warns about `install_name_tool`, rerun with `--reinstall` once CLT is present.
-- **Shell files**: drop the duplicate `PATH` line the `agy` installer appends to `~/.zshrc`; add `typeset -U path PATH` before the `PATH` export in `~/.zshrc`; start `~/.zprofile` with `[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"`.
-- **Symlinks**: also link `~/.config/ghostty/config.ghostty` and `~/.ssh/config` (`chmod 700 ~/.ssh`).
+- **nvm**: `install.sh` exits without CLT; instead fetch `nvm.sh`, `nvm-exec`, and `bash_completion` from `https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/` into `~/.nvm` (what `METHOD=script` does).
+- **uv**: also run `uv python install --default` so `python`/`python3` in `~/.local/bin` shadow the stub; if it warns about `install_name_tool`, rerun with `--reinstall` once CLT is present.
+- **Shell files**: start `~/.zprofile` with `[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"`.
+- **Symlinks**: also link `~/.config/ghostty/config.ghostty`.
 - **Apps** (only these; the user installs others manually): if `/Applications/Caffeine.app` is missing, download the `.zip` from the website's download button (`https://www.caffeine-app.net/download/tahoe/`), extract it (`ditto -x -k`), and move `Caffeine.app` to `/Applications`.
 
 ## Preflight Probe
@@ -61,7 +61,7 @@ Required: `git`, `curl`, `zsh`, `tmux`, `gh`, `btop`, `htop`, `ripgrep`, `tree` 
 Install only what is missing (no sudo required; never log into the coding agents):
 
 - `fastfetch`: install latest official Linux polyfilled release tarball (`fastfetch-linux-<amd64|aarch64>-polyfilled.tar.gz` from `fastfetch-cli/fastfetch` releases) into `~/.local/bin/fastfetch` (works across Ubuntu 24.04/26.04 without sudo)
-- `uv`: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- `uv`: `curl -LsSf https://astral.sh/uv/install.sh | UV_NO_MODIFY_PATH=1 sh`
 - `node`/`npm`/`npx`: install `nvm` (`https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh`) and `nvm install --lts`
 - If `npm prefix -g` is not writable (e.g., system Node under `/usr`), run `npm config set prefix "$HOME/.local"` before global `npm install -g`.
 - `claude`: `npm install -g @anthropic-ai/claude-code`
@@ -80,7 +80,8 @@ Install only what is missing (no sudo required; never log into the coding agents
   - `ZSH_THEME="powerlevel10k/powerlevel10k"`
   - `plugins=(git zsh-syntax-highlighting zsh-autosuggestions)`
   - `[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh`
-  - `export PATH="$HOME/.local/bin:$PATH"` and `nvm` initialization
+  - `typeset -U path PATH`, then `export PATH="$HOME/.local/bin:$PATH"` and `nvm` initialization
+  - Drop the duplicate `PATH` line the `agy` installer appends
 - **`~/.zprofile`**: upsert `$HOME/.local/bin` on `PATH` and an SSH login welcome guard so `fastfetch` runs once per interactive SSH login (after the default MOTD, before Powerlevel10k instant prompt, and never inside `tmux` or non-interactive SSH):
   ```zsh
   [[ ":$PATH:" == *":$HOME/.local/bin:"* ]] || export PATH="$HOME/.local/bin:$PATH"
@@ -109,7 +110,8 @@ Run before cloning private `giacomo-ciro/dotfiles`.
 ## Dotfiles & Skills
 
 - **Dotfiles**: clone `git@github.com:giacomo-ciro/dotfiles.git` into `~/repos/dotfiles` if absent; otherwise fast-forward pull if clean (`git -C ~/repos/dotfiles pull --ff-only`).
-- **Symlinks**: link remote-relevant files non-interactively (on Linux, skip macOS-only `.config/ghostty/*` and `.ssh/config`):
+- **Symlinks**: link on every target, non-interactively:
+  - `~/.ssh/config` → `~/repos/dotfiles/.ssh/config` (`chmod 700 ~/.ssh`)
   - `~/.tmux.conf` → `~/repos/dotfiles/.tmux.conf`
   - `~/.p10k.zsh` → `~/repos/dotfiles/.p10k.zsh`
   - `~/.config/fastfetch/config.jsonc` → `~/repos/dotfiles/.config/fastfetch/config.jsonc` (loaded automatically as the default config whenever `fastfetch` is run)
@@ -125,4 +127,4 @@ Run before cloning private `giacomo-ciro/dotfiles`.
 
 1. Re-run the probe on every host to confirm all required binaries, shell config, `~/repos/`, `gh` + GitHub SSH, dotfiles symlinks, and global skills are in place.
 2. Report concisely per host: already present, installed/updated, and anything left unresolved.
-3. If local `~/.ssh/config` (`~/repos/dotfiles/.ssh/config`) was modified, ask via the structured question tool whether to commit and push `~/repos/dotfiles`.
+3. If local `~/.ssh/config` (`~/repos/dotfiles/.ssh/config`) was modified, ask via the structured question tool whether to commit and push `~/repos/dotfiles`, then pull it on every target.
