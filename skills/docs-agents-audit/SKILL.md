@@ -1,9 +1,9 @@
 ---
-name: audit-docs-agents
+name: docs-agents-audit
 description: Audit and repair the project's `docs/agents/` Markdown knowledge wiki for broken links, stale or conflicting claims, factual errors, missing cross-references, and obsolete content. Use when asked to audit, clean, validate, or refresh that wiki. Fail if `docs/agents/` is absent; fix high-confidence defects in place, use structured questions for ambiguity, and never delete without explicit user approval.
 ---
 
-# Audit Docs Agents
+# Docs Agents Audit
 
 Audit the entire wiki, not a sample. Read every Markdown file under `docs/agents/` and verify its claims against the project's source, tests, configuration, and other authoritative files. Edit only the wiki.
 
