@@ -22,7 +22,7 @@ Build the smallest functional UI that lets the user inspect or debug the target 
 
 - **Standalone/ad-hoc tools:** Prefer a single self-contained vanilla HTML/CSS/JS file (plus a minimal local server when reading local files) with inline SVG/Canvas or a lightweight CDN chart library and zero build step. Do not scaffold React, Tailwind, Vite, or component libraries.
 - **Existing apps:** Match the repo's frontend stack only when extending an existing web application.
-- **Non-trivial layouts:** Use `tmp-design` to prototype in `/tmp` before touching the codebase.
+- **Non-trivial layouts:** Use `tmp-design` to prototype in `.prototype/` before touching the codebase.
 
 ## Light Theme
 
