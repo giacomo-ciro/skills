@@ -36,8 +36,8 @@ This updates existing skills from this repo and installs newly added ones. If a 
 npx skills add giacomo-ciro/skills -g -s <skill-name> -y
 ```
 
-The update skips deletions in non-interactive mode, so a renamed or deleted skill keeps its stale copy. Remove it by its old name:
+Always remove outdated skills as part of every update, on each machine updated. The update skips deletions in non-interactive mode and only lists the archived, renamed, or deleted skills it left behind. Remove each one, then verify with `npx skills list -g`:
 
 ```sh
-npx skills remove -g <old-skill-name> -y
+npx skills remove -g <old-skill-name>... -y
 ```
